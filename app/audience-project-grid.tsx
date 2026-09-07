@@ -385,10 +385,11 @@ export default function AudienceProjectGrid() {
             whether they actually work.
           </h1>
           <p className="hero-bio">
-            M.S. candidate in Cognitive and Information Sciences at UC Merced,
-            researching how people track tonal structure as music unfolds over
-            time. Most recently a summer at a national lab doing machine
-            learning and benchmark design for metagenome binning.
+            Completed the M.S. program in Cognitive and Information Sciences at
+            UC Merced; degree conferral is pending. My research asks how people
+            track tonal structure as music unfolds over time. Most recently a
+            summer at a national lab doing machine learning and benchmark design
+            for metagenome binning.
           </p>
           <p className="hero-belief">
             I care more about whether a result reproduces than about how good

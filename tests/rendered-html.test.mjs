@@ -123,6 +123,8 @@ test("prerenders the portfolio homepage without starter content", async () => {
     /The apparent inverted-U did not survive weighting for unequal decade samples\./,
   );
   assert.match(html, /narrow a claim than defend one/);
+  assert.match(html, /degree conferral is pending/);
+  assert.doesNotMatch(html, /Graduating in August 2026|M\.S\. candidate/);
 });
 
 test("prerenders both deep case studies", async () => {

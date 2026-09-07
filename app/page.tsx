@@ -122,8 +122,9 @@ export default function Home() {
         <div className="section-heading">
           <h2 id="about-title">About</h2>
           <p>
-            I&apos;m an M.S. candidate in Cognitive and Information Sciences at
-            UC Merced. Most of my work starts the same way: a model looks
+            I completed the M.S. program in Cognitive and Information Sciences
+            at UC Merced; degree conferral is pending. Most of my work starts
+            the same way: a model looks
             better than the thing it replaced, and I want to know whether that
             survives a harder test. At the Joint Genome Institute I retrained
             QuickBin&apos;s terminal network for PacBio data and built the

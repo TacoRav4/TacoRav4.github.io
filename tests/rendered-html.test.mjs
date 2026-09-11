@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
+import {
+  audienceDocumentLinks,
+  audienceRouteFromSearch,
+} from "../app/audience-route-logic.mjs";
 
 const routes = {
   home: new URL("../dist/index.html", import.meta.url),
@@ -47,9 +52,31 @@ function readCard(html, id) {
   return html.slice(start, end);
 }
 
+test("keeps audience routes and document links aligned", () => {
+  assert.equal(audienceRouteFromSearch("?view=research"), "research");
+  assert.equal(audienceRouteFromSearch("?view=industry"), "industry");
+  assert.equal(audienceRouteFromSearch("?view=unknown"), "industry");
+  assert.equal(audienceRouteFromSearch(""), "industry");
+  assert.deepEqual(audienceDocumentLinks.industry, {
+    label: "Resume",
+    href: "/resume.pdf",
+    download: "Zihao_Jason_Zhang_Resume.pdf",
+  });
+  assert.deepEqual(audienceDocumentLinks.research, {
+    label: "Academic CV",
+    href: "/academic-cv-2026-09-03.pdf",
+    download: "Zihao_Jason_Zhang_Academic_CV.pdf",
+  });
+});
+
 test("prerenders the portfolio homepage without starter content", async () => {
   const html = await readRoute(routes.home);
   assert.match(html, /Zihao \(Jason\) Zhang/);
+  assert.match(html, /<title>Zihao \(Jason\) Zhang<\/title>/);
+  assert.doesNotMatch(
+    html,
+    /<title>Zihao \(Jason\) Zhang: Research Engineer<\/title>/,
+  );
   assert.match(html, /Research Engineer/);
   assert.match(html, /After the first result/);
   assert.match(html, /Selected Work/);
@@ -352,6 +379,25 @@ test("prerenders the approved contact and resume links", async () => {
     ),
   );
   await access(new URL("../dist/resume.pdf", import.meta.url));
+  const clientScript = html.match(
+    /<script type="module" src="([^"]+\.js)"><\/script>/,
+  );
+  assert.ok(clientScript, "Expected a client entry in the prerendered page");
+  const clientBundle = await readFile(
+    new URL(
+      `../dist/${clientScript[1].replace(/^\/+/, "")}`,
+      import.meta.url,
+    ),
+    "utf8",
+  );
+  assert.match(clientBundle, /Zihao_Jason_Zhang_Academic_CV\.pdf/);
+  const academicCv = await readFile(
+    new URL("../dist/academic-cv-2026-09-03.pdf", import.meta.url),
+  );
+  assert.equal(
+    createHash("sha256").update(academicCv).digest("hex"),
+    "aff4c52c2e617a71354c3ebc6ef7d7a07d8c311ebe4cb6ceeabdb154685888c8",
+  );
 });
 
 test("emits static assets and route-specific metadata", async () => {

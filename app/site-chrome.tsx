@@ -1,3 +1,6 @@
+"use client";
+
+import { audienceDocumentLinks, useAudienceRoute } from "./audience-route";
 import { sitePath } from "./site-path";
 
 export function SiteHeader() {
@@ -17,6 +20,9 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const route = useAudienceRoute();
+  const documentLink = audienceDocumentLinks[route];
+
   return (
     <footer className="site-footer" id="contact">
       <div className="footer-summary">
@@ -44,10 +50,10 @@ export function SiteFooter() {
         </a>
         <a href="mailto:jasonzhang5@ucmerced.edu">Email</a>
         <a
-          href={sitePath("/resume.pdf")}
-          download="Zihao_Jason_Zhang_Resume.pdf"
+          href={sitePath(documentLink.href)}
+          download={documentLink.download}
         >
-          Resume
+          {documentLink.label}
         </a>
       </nav>
     </footer>

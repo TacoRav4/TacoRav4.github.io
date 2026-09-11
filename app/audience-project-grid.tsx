@@ -1,9 +1,15 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
+import {
+  audienceDocumentLinks,
+  replaceAudienceRoute,
+  useAudienceRoute,
+  type AudienceRoute,
+} from "./audience-route";
 import { sitePath } from "./site-path";
 
-type Route = "industry" | "research";
+type Route = AudienceRoute;
 
 const routeCopy = {
   industry: {
@@ -324,14 +330,16 @@ function ProjectFigure({
 }
 
 export default function AudienceProjectGrid() {
-  const [route, setRoute] = useState<Route>("industry");
+  const route = useAudienceRoute();
   const gridRef = useRef<HTMLDivElement>(null);
   const beforeRef = useRef<Map<string, DOMRect> | null>(null);
+  const documentLink = audienceDocumentLinks[route];
   const sortedProjects = order[route].map(
     (id) => projects.find((project) => project.id === id)!,
   );
 
   function chooseRoute(next: Route) {
+    if (next === route) return;
     const grid = gridRef.current;
     if (grid) {
       const measured = new Map<string, DOMRect>();
@@ -340,7 +348,7 @@ export default function AudienceProjectGrid() {
       });
       beforeRef.current = measured;
     }
-    setRoute(next);
+    replaceAudienceRoute(next);
   }
 
   // FLIP: cards travel to their new position so "same evidence, different
@@ -416,10 +424,10 @@ export default function AudienceProjectGrid() {
               </a>
               <a href="mailto:jasonzhang5@ucmerced.edu">Email</a>
               <a
-                href={sitePath("/resume.pdf")}
-                download="Zihao_Jason_Zhang_Resume.pdf"
+                href={sitePath(documentLink.href)}
+                download={documentLink.download}
               >
-                Resume
+                {documentLink.label}
               </a>
             </nav>
           </div>

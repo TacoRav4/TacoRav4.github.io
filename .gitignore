@@ -7,6 +7,7 @@
 # static build intermediates
 /.static-ssr/
 /dist/
+*.tsbuildinfo
 
 # misc
 .DS_Store

@@ -2,9 +2,9 @@ import "./globals.css";
 import { SiteFooter, SiteHeader, SkipLink } from "./site-chrome";
 
 export const metadata = {
-  title: "Zihao (Jason) Zhang: Research Engineer",
+  title: "Zihao (Jason) Zhang",
   description:
-    "Research engineer who builds machine-learning systems, then tests whether the improvements survive harder settings.",
+    "Machine-learning systems and benchmarks tested against harder settings.",
 };
 
 export default function RootLayout({

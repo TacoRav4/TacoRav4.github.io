@@ -21,15 +21,15 @@
   <line x1="92" y1="344" x2="576" y2="344" stroke="#172023" stroke-width="1" />
   <line x1="92" y1="104" x2="92" y2="344" stroke="#cdd2cf" stroke-width="1" />
   <line x1="92" y1="313.2" x2="576" y2="313.2" stroke="#cdd2cf" stroke-width="0.8" opacity="0.6" />
-  <text x="84" y="317.2" text-anchor="end" class="mono" font-size="11.5" fill="#626d72">0.68</text>
+  <text x="84" y="317.2" text-anchor="end" class="mono" font-size="11.5" fill="#626d72">.68</text>
   <line x1="92" y1="272.2" x2="576" y2="272.2" stroke="#cdd2cf" stroke-width="0.8" opacity="0.6" />
-  <text x="84" y="276.2" text-anchor="end" class="mono" font-size="11.5" fill="#626d72">0.70</text>
+  <text x="84" y="276.2" text-anchor="end" class="mono" font-size="11.5" fill="#626d72">.70</text>
   <line x1="92" y1="231.2" x2="576" y2="231.2" stroke="#cdd2cf" stroke-width="0.8" opacity="0.6" />
-  <text x="84" y="235.2" text-anchor="end" class="mono" font-size="11.5" fill="#626d72">0.72</text>
+  <text x="84" y="235.2" text-anchor="end" class="mono" font-size="11.5" fill="#626d72">.72</text>
   <line x1="92" y1="190.2" x2="576" y2="190.2" stroke="#cdd2cf" stroke-width="0.8" opacity="0.6" />
-  <text x="84" y="194.2" text-anchor="end" class="mono" font-size="11.5" fill="#626d72">0.74</text>
+  <text x="84" y="194.2" text-anchor="end" class="mono" font-size="11.5" fill="#626d72">.74</text>
   <line x1="92" y1="149.1" x2="576" y2="149.1" stroke="#cdd2cf" stroke-width="0.8" opacity="0.6" />
-  <text x="84" y="153.1" text-anchor="end" class="mono" font-size="11.5" fill="#626d72">0.76</text>
+  <text x="84" y="153.1" text-anchor="end" class="mono" font-size="11.5" fill="#626d72">.76</text>
   <line x1="92" y1="142.0" x2="576" y2="142.0" stroke="#315f9b" stroke-width="1.4" stroke-dasharray="5 4" />
   <text x="586" y="146.0" text-anchor="start" class="mono" font-size="11" fill="#315f9b">Adapted T&amp;K memory (.763)</text>
   <line x1="92" y1="190.7" x2="576" y2="190.7" stroke="#b84a32" stroke-width="1.4" stroke-dasharray="3 4" />
@@ -42,20 +42,20 @@
   <text x="194.7" y="159.9" text-anchor="middle" class="mono halo" font-size="11.5" font-weight="700" fill="#07716c">.750</text>
   <text x="150.7" y="212.6" text-anchor="middle" class="mono halo" font-size="11" fill="#315f9b">.737</text>
   <text x="172.7" y="363.0" text-anchor="middle" class="mono" font-size="12" fill="#172023">seed 269</text>
-  <text x="172.7" y="379.0" text-anchor="middle" class="mono" font-size="11" fill="#07716c">+0.013</text>
+  <text x="172.7" y="379.0" text-anchor="middle" class="mono" font-size="11" fill="#07716c">+.013</text>
   <line x1="312.0" y1="188.3" x2="356.0" y2="166.0" stroke="#626d72" stroke-width="1.6" />
   <circle cx="312.0" cy="188.3" r="5.8" fill="#f9f7f2" stroke="#315f9b" stroke-width="2.4" />
   <circle cx="356.0" cy="166.0" r="5.8" fill="#07716c" stroke="#07716c" stroke-width="2.4" />
   <text x="356.0" y="156.0" text-anchor="middle" class="mono halo" font-size="11.5" font-weight="700" fill="#07716c">.752</text>
   <text x="312.0" y="205.3" text-anchor="middle" class="mono halo" font-size="11" fill="#315f9b">.741</text>
   <text x="334.0" y="363.0" text-anchor="middle" class="mono" font-size="12" fill="#172023">seed 270</text>
-  <text x="334.0" y="379.0" text-anchor="middle" class="mono" font-size="11" fill="#07716c">+0.011</text>
+  <text x="334.0" y="379.0" text-anchor="middle" class="mono" font-size="11" fill="#07716c">+.011</text>
   <line x1="473.3" y1="191.1" x2="517.3" y2="165.4" stroke="#626d72" stroke-width="1.6" />
   <circle cx="473.3" cy="191.1" r="5.8" fill="#f9f7f2" stroke="#315f9b" stroke-width="2.4" />
   <circle cx="517.3" cy="165.4" r="5.8" fill="#07716c" stroke="#07716c" stroke-width="2.4" />
   <text x="517.3" y="155.4" text-anchor="middle" class="mono halo" font-size="11.5" font-weight="700" fill="#07716c">.752</text>
   <text x="473.3" y="208.1" text-anchor="middle" class="mono halo" font-size="11" fill="#315f9b">.740</text>
   <text x="495.3" y="363.0" text-anchor="middle" class="mono" font-size="12" fill="#172023">seed 271</text>
-  <text x="495.3" y="379.0" text-anchor="middle" class="mono" font-size="11" fill="#07716c">+0.013</text>
+  <text x="495.3" y="379.0" text-anchor="middle" class="mono" font-size="11" fill="#07716c">+.013</text>
   <text x="24" y="224.0" transform="rotate(-90 24 224.0)" text-anchor="middle" class="sans" font-size="12.5" fill="#626d72">Mean listener agreement r</text>
 </svg>

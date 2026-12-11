@@ -136,8 +136,8 @@ export default function Home() {
               <em>
                 Connectionist Modeling of the Perception of Tonality: Input
                 Representation and Key Profile
-              </em>{" "}
-              — Jason Zhang and Ramesh Balasubramaniam.
+              </em>
+              . Jason Zhang and Ramesh Balasubramaniam.
             </dd>
           </div>
           <div>
@@ -154,8 +154,8 @@ export default function Home() {
               <em>
                 Emergent Tonal Inference: Bridging Triadic Models and Melodic
                 Reality
-              </em>{" "}
-              — COGS 202 paper that motivated the later recurrent and listener
+              </em>
+              . COGS 202 paper that motivated the later recurrent and listener
               comparisons.
             </dd>
           </div>

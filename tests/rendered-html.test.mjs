@@ -101,7 +101,11 @@ test("prerenders the portfolio homepage without starter content", async () => {
   assert.match(html, /Terrain-aware pathfinding with A\* heuristics/);
   assert.match(
     html,
-    /Keeping all twelve pitch classes moved models closer to listeners/,
+    /Keeping all twelve pitch classes moved the model closer to listeners/,
+  );
+  assert.match(
+    html,
+    /only model group above a matched static reference \(\.740\)/,
   );
   assert.match(html, /Harmonic surprisal across a century of popular music/);
   assert.match(html, /Benchmarking an old Connect Four agent/);

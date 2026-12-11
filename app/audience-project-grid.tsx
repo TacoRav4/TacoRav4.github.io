@@ -131,7 +131,7 @@ const projects = [
     id: "tonal",
     className: "featured",
     eyebrow: "Tonal inference · Research",
-    title: "Keeping all twelve pitch classes moved models closer to listeners",
+    title: "Keeping all twelve pitch classes moved the model closer to listeners",
     story:
       "I compared single-triad labels with twelve pitch-class strengths across EMA+MLP and Elman SRN models against continuous probe-tone ratings for Bach's BWV 805 (Toiviainen & Krumhansl, 2003; data provided by Petri Toiviainen). Retaining all twelve pitch classes beat forcing a chord in every paired comparison.",
     why: "Retaining all twelve pitch classes moved both architectures closer to human listeners.",
@@ -148,7 +148,7 @@ const projects = [
       },
       {
         label: "boundary",
-        value: "only model above a matched static reference (.740)",
+        value: "only model group above a matched static reference (.740)",
         tone: "reversal",
       },
     ],

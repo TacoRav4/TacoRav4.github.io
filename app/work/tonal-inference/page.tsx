@@ -367,8 +367,7 @@ export default function TonalInferenceCaseStudy() {
               <div>
                 <dt>Co-author</dt>
                 <dd>
-                  Ramesh Balasubramaniam reviewed the research design and
-                  manuscript framing.
+                  Ramesh Balasubramaniam reviewed the manuscript.
                 </dd>
               </div>
               <div>
@@ -387,11 +386,12 @@ export default function TonalInferenceCaseStudy() {
                 </dd>
               </div>
             </dl>
-            <h3>What comes next?</h3>
+            <h3>What would test tracking further</h3>
             <p>
-              The immediate next experiment is a temporal-order control to
-              isolate how much tracking adds above the .740 static template,
-              paired with evaluation on additional pieces beyond BWV 805.
+              A temporal-order control would isolate how much of the remaining
+              advantage above the .740 static template comes from tracking the
+              changing music. Evaluating another piece would test whether the
+              input advantage and the profile comparison extend across music.
             </p>
             <AudienceLink
               className="card-link"

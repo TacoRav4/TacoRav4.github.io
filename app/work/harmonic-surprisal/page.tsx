@@ -1,3 +1,4 @@
+import { AudienceLink } from "../../site-chrome";
 import { sitePath } from "../../site-path";
 
 export default function HarmonicSurprisalCaseStudy() {
@@ -5,9 +6,9 @@ export default function HarmonicSurprisalCaseStudy() {
     <main className="page-shell" id="main">
       <article>
         <header className="case-hero">
-          <a className="back-link" href={sitePath("/#work")}>
+          <AudienceLink className="back-link" href="/#work">
             ← Back to selected work
-          </a>
+          </AudienceLink>
           <p className="eyebrow">Case study 05 · Data · Music cognition</p>
           <h1>Harmonic surprisal across a century of popular music</h1>
           <div className="case-summary">
@@ -267,9 +268,9 @@ export default function HarmonicSurprisalCaseStudy() {
               sensitivity visible if the public rows differ from the local
               corpus.
             </p>
-            <a className="card-link" href={sitePath("/#work")}>
+            <AudienceLink className="card-link" href="/#work">
               Back to the other projects →
-            </a>
+            </AudienceLink>
           </section>
         </div>
       </article>

@@ -793,6 +793,15 @@ summary {
   border-top: 1px solid var(--ink);
 }
 
+.writing-list {
+  max-width: 58rem;
+  margin: 0;
+}
+
+.writing-list > div {
+  grid-template-columns: 15rem 1fr;
+}
+
 .provenance > div {
   display: grid;
   grid-template-columns: 11rem 1fr;

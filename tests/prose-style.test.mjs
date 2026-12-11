@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { heroEyebrows, routeCopy } from "../app/audience-route-logic.mjs";
 
 /**
  * Mechanical prose audit for the writing rule in COLLABORATION.md.
@@ -29,6 +30,12 @@ const routes = [
 const svgRoutes = [
   new URL("../dist/structured-review/review-flow.svg", import.meta.url),
   new URL("../dist/structured-review/review-flow-mobile.svg", import.meta.url),
+  new URL("../dist/tonal/network-architectures.svg", import.meta.url),
+  new URL("../dist/tonal/network-architectures-mobile.svg", import.meta.url),
+  new URL("../dist/tonal/paired-input-agreement.svg", import.meta.url),
+  new URL("../dist/tonal/paired-input-agreement-mobile.svg", import.meta.url),
+  new URL("../dist/tonal/readout-profiles.svg", import.meta.url),
+  new URL("../dist/tonal/readout-profiles-mobile.svg", import.meta.url),
 ];
 
 const SCANNED_TAGS = ["p", "h1", "h2", "h3", "h4", "figcaption", "dd", "li"];
@@ -169,7 +176,7 @@ test("reader-facing fields contain no coordinated triads", async () => {
   assert.deepEqual(violations, [], `coordinated triads found:\n${violations.join("\n")}`);
 });
 
-test("Structured Review SVG text contains no coordinated triads", async () => {
+test("Generated SVG text contains no coordinated triads", async () => {
   const violations = [];
   for (const route of svgRoutes) {
     const svg = await readFile(route, "utf8");
@@ -180,6 +187,19 @@ test("Structured Review SVG text contains no coordinated triads", async () => {
     }
   }
   assert.deepEqual(violations, [], `coordinated triads found:\n${violations.join("\n")}`);
+});
+
+test("audience route-specific copy contains no coordinated triads", () => {
+  const fields = [
+    { kind: "eyebrow-industry", value: heroEyebrows.industry },
+    { kind: "eyebrow-research", value: heroEyebrows.research },
+    { kind: "route-industry-status", value: routeCopy.industry.status },
+    { kind: "route-industry-goal", value: routeCopy.industry.goal },
+    { kind: "route-research-status", value: routeCopy.research.status },
+    { kind: "route-research-goal", value: routeCopy.research.goal },
+    { kind: "route-research-line", value: routeCopy.research.line },
+  ];
+  assert.deepEqual(findViolations(fields), []);
 });
 
 test("no heading template repeats across pages", async () => {

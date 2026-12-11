@@ -1,3 +1,4 @@
+import { AudienceLink } from "../../site-chrome";
 import { sitePath } from "../../site-path";
 
 export default function AStarCaseStudy() {
@@ -5,9 +6,9 @@ export default function AStarCaseStudy() {
     <main className="page-shell" id="main">
       <article>
         <header className="case-hero">
-          <a className="back-link" href={sitePath("/#work")}>
+          <AudienceLink className="back-link" href="/#work">
             ← Back to selected work
-          </a>
+          </AudienceLink>
           <p className="eyebrow">Case study 04 · Software · Algorithms</p>
           <h1>Terrain-aware pathfinding with A* heuristics</h1>
           <div className="case-summary">
@@ -253,9 +254,9 @@ export default function AStarCaseStudy() {
               show whether the node-count tradeoff remains useful outside this
               synthetic benchmark.
             </p>
-            <a className="card-link" href={sitePath("/#work")}>
+            <AudienceLink className="card-link" href="/#work">
               Back to the other projects →
-            </a>
+            </AudienceLink>
           </section>
         </div>
       </article>

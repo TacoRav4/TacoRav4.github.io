@@ -42,10 +42,11 @@ The default build uses `/` as its base path for the GitHub user site.
 This repository contains only the portfolio source, its tests, approved
 visual assets, and a phone-free public resume. The QuickBin case study uses
 resume-level descriptions and newly drawn explanatory graphics; it does not
-include JGI code, data, or internal artifacts. The tonal figures are unchanged
-copies of assets already tracked in the public tonal-inference project. The
-Connect Four item includes a portfolio evidence graphic, not recovered
-coursework source.
+include JGI code, data, or internal artifacts. The network and quantitative tonal figures are redrawn in the site palette
+from the archived manuscript values. The BWV 805 heatmap uses continuous
+probe-tone listener ratings from Toiviainen & Krumhansl (2003), with data
+provided by Petri Toiviainen. The Connect Four item includes a portfolio
+evidence graphic, not recovered coursework source.
 
 ## Deployment
 

@@ -1,3 +1,4 @@
+import { AudienceLink } from "../../site-chrome";
 import { sitePath } from "../../site-path";
 
 export default function QuickBinCaseStudy() {
@@ -5,9 +6,9 @@ export default function QuickBinCaseStudy() {
     <main className="page-shell" id="main">
       <article>
         <header className="case-hero">
-          <a className="back-link" href={sitePath("/#work")}>
+          <AudienceLink className="back-link" href="/#work">
             ← Back to selected work
-          </a>
+          </AudienceLink>
           <p className="eyebrow">
             Case study 01 · Experience · DOE Joint Genome Institute · Affiliate
             Intern · May 22 to July 25, 2026
@@ -602,12 +603,12 @@ export default function QuickBinCaseStudy() {
               establish the best composite operating point for independent
               communities.
             </p>
-            <a
+            <AudienceLink
               className="card-link"
-              href={sitePath("/work/tonal-inference/")}
+              href="/work/tonal-inference/"
             >
               Next case: another result that changed under a harder test →
-            </a>
+            </AudienceLink>
           </section>
         </div>
       </article>

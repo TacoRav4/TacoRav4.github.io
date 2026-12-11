@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 
+import { AudienceLink } from "../../site-chrome";
 import { sitePath } from "../../site-path";
 
 function ResponsiveFigure({
@@ -57,9 +58,9 @@ export default function StructuredReviewLabCaseStudy() {
     <main className="page-shell" id="main">
       <article>
         <header className="case-hero">
-          <a className="back-link" href={sitePath("/#work")}>
+          <AudienceLink className="back-link" href="/#work">
             ← Back to selected work
-          </a>
+          </AudienceLink>
           <p className="eyebrow">Case study 06 · Software · AI workflow</p>
           <h1>A document-review workflow that can refuse to guess</h1>
           <div className="case-summary">
@@ -338,12 +339,12 @@ export default function StructuredReviewLabCaseStudy() {
               A model response is only the beginning. The useful work is the
               validation boundary that decides whether it can be shown.
             </p>
-            <a
+            <AudienceLink
               className="card-link case-return-link"
-              href={sitePath("/#work")}
+              href="/#work"
             >
               Back to selected work →
-            </a>
+            </AudienceLink>
           </section>
         </div>
       </article>

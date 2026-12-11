@@ -4,7 +4,9 @@ import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 import {
   audienceDocumentLinks,
+  audienceHref,
   audienceRouteFromSearch,
+  resolveAudienceRoute,
 } from "../app/audience-route-logic.mjs";
 
 const routes = {
@@ -57,6 +59,16 @@ test("keeps audience routes and document links aligned", () => {
   assert.equal(audienceRouteFromSearch("?view=industry"), "industry");
   assert.equal(audienceRouteFromSearch("?view=unknown"), "industry");
   assert.equal(audienceRouteFromSearch(""), "industry");
+  assert.equal(resolveAudienceRoute("?view=research", null), "research");
+  assert.equal(resolveAudienceRoute("", "research"), "research");
+  assert.equal(resolveAudienceRoute("?view=industry", "research"), "industry");
+  assert.equal(resolveAudienceRoute("", "unknown"), "industry");
+  assert.equal(audienceHref("/#work", "research"), "/?view=research#work");
+  assert.equal(
+    audienceHref("/work/tonal-inference/", "research"),
+    "/work/tonal-inference/?view=research",
+  );
+  assert.equal(audienceHref("/#work", "industry"), "/#work");
   assert.deepEqual(audienceDocumentLinks.industry, {
     label: "Resume",
     href: "/resume.pdf",
@@ -64,7 +76,7 @@ test("keeps audience routes and document links aligned", () => {
   });
   assert.deepEqual(audienceDocumentLinks.research, {
     label: "Academic CV",
-    href: "/academic-cv-2026-09-03.pdf",
+    href: "/academic-cv-2026-11.pdf",
     download: "Zihao_Jason_Zhang_Academic_CV.pdf",
   });
 });
@@ -87,7 +99,10 @@ test("prerenders the portfolio homepage without starter content", async () => {
     /A document-review workflow that checks its own evidence/,
   );
   assert.match(html, /Terrain-aware pathfinding with A\* heuristics/);
-  assert.match(html, /Modeling how tonal center inference updates over time/);
+  assert.match(
+    html,
+    /Keeping all twelve pitch classes moved models closer to listeners/,
+  );
   assert.match(html, /Harmonic surprisal across a century of popular music/);
   assert.match(html, /Benchmarking an old Connect Four agent/);
   assert.match(
@@ -129,7 +144,17 @@ test("prerenders the portfolio homepage without starter content", async () => {
     html,
     new RegExp(`src="${escapedBasePath}structured-review/review-flow\\.svg"`),
   );
-  assert.match(html, /Better memory could not fix a lossy representation/);
+  assert.match(
+    html,
+    /Retaining all twelve pitch classes moved both architectures closer to human listeners\./,
+  );
+  assert.match(html, /Writing and talks/);
+  assert.match(
+    html,
+    /Connectionist Modeling of the Perception of Tonality: Input Representation and Key Profile/,
+  );
+  assert.match(html, /Toiviainen &amp; Krumhansl, 2003/);
+  assert.match(html, /Petri Toiviainen/);
   assert.match(
     html,
     new RegExp(`src="${escapedBasePath}headshot\\.jpg"`),
@@ -150,8 +175,15 @@ test("prerenders the portfolio homepage without starter content", async () => {
     /The apparent inverted-U did not survive weighting for unequal decade samples\./,
   );
   assert.match(html, /narrow a claim than defend one/);
-  assert.match(html, /degree conferral is pending/);
-  assert.doesNotMatch(html, /Graduating in August 2026|M\.S\. candidate/);
+  assert.match(html, /M\.S\. in Cognitive and Information Sciences/);
+  assert.doesNotMatch(
+    html,
+    /conferral is pending|conferral pending|Graduating in August 2026|M\.S\. candidate/i,
+  );
+  assert.doesNotMatch(
+    html,
+    /looking for machine-learning and data-engineering roles/,
+  );
 });
 
 test("prerenders both deep case studies", async () => {
@@ -187,24 +219,36 @@ test("prerenders both deep case studies", async () => {
       `srcSet="${escapedBasePath}quickbin/heldout-contamination-mobile\\.svg"`,
     ),
   );
-  assert.match(tonalHtml, /synthetic labeled accuracy, not real-MIDI accuracy/);
   assert.match(
     tonalHtml,
-    /<h1>Better memory could not fix a lossy representation<\/h1>/,
+    /<h1>Keeping all twelve pitch classes moved the model closer to listeners<\/h1>/,
   );
-  assert.match(tonalHtml, /sensitivity grid of 54 conditions/);
+  assert.match(tonalHtml, /12\/12 original and 6\/6 extended/);
+  assert.match(tonalHtml, /Toiviainen &amp; Krumhansl, 2003/);
+  assert.match(tonalHtml, /Petri Toiviainen/);
+  assert.match(tonalHtml, /Fixed A minor, K-K profile \(r = \.681\)/);
+  assert.match(tonalHtml, /\.740/);
   assert.match(
     tonalHtml,
-    new RegExp(
-      `src="${escapedBasePath}tonal/circle-of-fifths-ema-vs-srn\\.png"`,
-    ),
+    new RegExp(`src="${escapedBasePath}tonal/network-architectures\\.svg"`),
   );
   assert.match(
     tonalHtml,
-    new RegExp(`src="${escapedBasePath}tonal/gate-sensitivity-pareto\\.png"`),
+    new RegExp(`src="${escapedBasePath}tonal/paired-input-agreement\\.svg"`),
   );
-  assert.match(tonalHtml, /Dotted bars are narrative reference thresholds/);
-  assert.match(tonalHtml, /Attribution and next question/);
+  assert.match(
+    tonalHtml,
+    new RegExp(`src="${escapedBasePath}tonal/readout-profiles\\.svg"`),
+  );
+  assert.match(
+    tonalHtml,
+    new RegExp(`src="${escapedBasePath}tonal/bwv805-heatmap\\.png"`),
+  );
+  assert.doesNotMatch(
+    tonalHtml,
+    /circle-of-fifths-ema-vs-srn\.png|gate-sensitivity-pareto\.png/,
+  );
+  assert.match(tonalHtml, /Attribution and next step/);
 });
 
 test("prerenders the A-star case study", async () => {
@@ -378,7 +422,14 @@ test("prerenders the approved contact and resume links", async () => {
       `href="${escapedBasePath}resume\\.pdf" download="Zihao_Jason_Zhang_Resume\\.pdf"`,
     ),
   );
+  assert.match(
+    html,
+    new RegExp(
+      `href="${escapedBasePath}academic-cv-2026-11\\.pdf" download="Zihao_Jason_Zhang_Academic_CV\\.pdf"`,
+    ),
+  );
   await access(new URL("../dist/resume.pdf", import.meta.url));
+  await access(new URL("../dist/academic-cv-2026-09-03.pdf", import.meta.url));
   const clientScript = html.match(
     /<script type="module" src="([^"]+\.js)"><\/script>/,
   );
@@ -391,12 +442,13 @@ test("prerenders the approved contact and resume links", async () => {
     "utf8",
   );
   assert.match(clientBundle, /Zihao_Jason_Zhang_Academic_CV\.pdf/);
+  assert.match(clientBundle, /academic-cv-2026-11\.pdf/);
   const academicCv = await readFile(
-    new URL("../dist/academic-cv-2026-09-03.pdf", import.meta.url),
+    new URL("../dist/academic-cv-2026-11.pdf", import.meta.url),
   );
   assert.equal(
     createHash("sha256").update(academicCv).digest("hex"),
-    "aff4c52c2e617a71354c3ebc6ef7d7a07d8c311ebe4cb6ceeabdb154685888c8",
+    "2257e144e80501a0972ea0b90cf0283ff52716aa61d3de971e5f2bbceac75fdb",
   );
 });
 
@@ -457,8 +509,13 @@ test("emits static assets and route-specific metadata", async () => {
     "quickbin/heldout-dotplot.svg",
     "quickbin/heldout-dotplot-mobile.svg",
     "quickbin/merge-decision.svg",
-    "tonal/circle-of-fifths-ema-vs-srn.png",
-    "tonal/gate-sensitivity-pareto.png",
+    "tonal/bwv805-heatmap.png",
+    "tonal/network-architectures.svg",
+    "tonal/network-architectures-mobile.svg",
+    "tonal/paired-input-agreement.svg",
+    "tonal/paired-input-agreement-mobile.svg",
+    "tonal/readout-profiles.svg",
+    "tonal/readout-profiles-mobile.svg",
     "structured-review/review-flow.svg",
     "structured-review/review-flow-mobile.svg",
     "structured-review/normal-result.png",

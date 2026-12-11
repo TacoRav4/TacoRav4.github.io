@@ -3,31 +3,16 @@
 import { useLayoutEffect, useRef } from "react";
 import {
   audienceDocumentLinks,
+  audienceHref,
+  heroEyebrows,
   replaceAudienceRoute,
+  routeCopy,
   useAudienceRoute,
   type AudienceRoute,
 } from "./audience-route";
 import { sitePath } from "./site-path";
 
 type Route = AudienceRoute;
-
-const routeCopy = {
-  industry: {
-    status:
-      "Industry view. Same projects, reordered so the systems work comes first.",
-    goal:
-      "The cards introduce the system or question, then show how the result was tested.",
-  },
-  research: {
-    status:
-      "Research view. Same projects, reordered so the modeling questions lead.",
-    goal:
-      "The cards introduce the question or phenomenon, then show how the result held up.",
-    line: "I use computational models to study how statistical structure becomes expectation. Large corpora provide the harder test.",
-  },
-} satisfies Record<Route, { status: string; goal: string }> & {
-  research: { line: string };
-};
 
 const projects = [
   {
@@ -146,36 +131,39 @@ const projects = [
     id: "tonal",
     className: "featured",
     eyebrow: "Tonal inference · Research",
-    title: "Modeling how tonal center inference updates over time",
+    title: "Keeping all twelve pitch classes moved models closer to listeners",
     story:
-      "Learned recurrence tracked tonal center better on clean synthetic sequences. Real MIDI exposed a representation bottleneck that more memory could not repair.",
-    why: "Better memory could not fix a lossy representation.",
+      "I compared single-triad labels with twelve pitch-class strengths across EMA+MLP and Elman SRN models against continuous probe-tone ratings for Bach's BWV 805 (Toiviainen & Krumhansl, 2003; data provided by Petri Toiviainen). Retaining all twelve pitch classes beat forcing a chord in every paired comparison.",
+    why: "Retaining all twelve pitch classes moved both architectures closer to human listeners.",
     proof: [
       {
-        label: "reversal",
-        value: "synthetic gain did not transfer to real MIDI",
+        label: "listener data",
+        value: "12/12 paired comparisons favor 12 pitch-class input",
+        tone: "matched",
+      },
+      {
+        label: "best network",
+        value: "r = .751 vs .763 memory reference",
+        tone: "plain",
+      },
+      {
+        label: "boundary",
+        value: "only model above a matched static reference (.740)",
         tone: "reversal",
-      },
-      {
-        label: "synthetic",
-        value: "0.8101 SRN / 0.7529 EMA+MLP",
-        tone: "plain",
-      },
-      {
-        label: "sensitivity",
-        value: "54 predeclared conditions",
-        tone: "plain",
       },
     ],
     boundary:
-      "Synthetic accuracy and descriptive MIDI behavior remain separate.",
+      "Evaluated on one Bach piece with eight trained listeners (Toiviainen & Krumhansl, 2003; data provided by Petri Toiviainen). The margin over a matched static A-minor reference stays narrow.",
     detail:
-      "The 54-condition grid exposes the recovery and stability frontier.",
+      "Paired Condition A listener agreement over 214 BWV 805 intervals using K-K profiles.",
     visual: {
-      src: "/tonal/gate-sensitivity-pareto.png",
-      width: 1166,
-      height: 952,
-      alt: "Scatter plot of 54 predeclared settings. The marked Pareto frontier shows that stronger minor-mode recovery generally came with more stability damage.",
+      src: "/tonal/paired-input-agreement.svg",
+      mobileSrc: "/tonal/paired-input-agreement-mobile.svg",
+      width: 920,
+      height: 420,
+      mobileWidth: 420,
+      mobileHeight: 580,
+      alt: "Paired dot plot for EMA+MLP and Elman SRN across three seeds. Retaining twelve pitch-class values outscores chord input in every seed on BWV 805 listener ratings (Toiviainen & Krumhansl, 2003; data provided by Petri Toiviainen).",
     },
     href: "/work/tonal-inference/",
   },
@@ -333,7 +321,8 @@ export default function AudienceProjectGrid() {
   const route = useAudienceRoute();
   const gridRef = useRef<HTMLDivElement>(null);
   const beforeRef = useRef<Map<string, DOMRect> | null>(null);
-  const documentLink = audienceDocumentLinks[route];
+  const resumeLink = audienceDocumentLinks.industry;
+  const cvLink = audienceDocumentLinks.research;
   const sortedProjects = order[route].map(
     (id) => projects.find((project) => project.id === id)!,
   );
@@ -387,17 +376,17 @@ export default function AudienceProjectGrid() {
     <>
       <section className="hero" aria-labelledby="page-title">
         <div className="hero-identity">
-          <p className="eyebrow">Research Engineer · Merced, CA</p>
+          <p className="eyebrow">{heroEyebrows[route]}</p>
           <h1 id="page-title">
             I build machine-learning systems and the benchmarks that decide
             whether they actually work.
           </h1>
           <p className="hero-bio">
-            Completed the M.S. program in Cognitive and Information Sciences at
-            UC Merced; degree conferral is pending. My research asks how people
-            track tonal structure as music unfolds over time. Most recently a
-            summer at a national lab doing machine learning and benchmark design
-            for metagenome binning.
+            M.S. in Cognitive and Information Sciences, UC Merced (2026). My
+            research asks how listeners track tonal structure as music unfolds
+            and tests neural models directly against probe-tone ratings. Most
+            recently a summer at a national lab doing machine learning and
+            benchmark design for metagenome binning.
           </p>
           <p className="hero-belief">
             I care more about whether a result reproduces than about how good
@@ -424,10 +413,16 @@ export default function AudienceProjectGrid() {
               </a>
               <a href="mailto:jasonzhang5@ucmerced.edu">Email</a>
               <a
-                href={sitePath(documentLink.href)}
-                download={documentLink.download}
+                href={sitePath(resumeLink.href)}
+                download={resumeLink.download}
               >
-                {documentLink.label}
+                {resumeLink.label}
+              </a>
+              <a
+                href={sitePath(cvLink.href)}
+                download={cvLink.download}
+              >
+                {cvLink.label}
               </a>
             </nav>
           </div>
@@ -519,7 +514,7 @@ export default function AudienceProjectGrid() {
                     <div>
                       <ProofBlock rows={project.proof} />
                       <p className="boundary">{project.boundary}</p>
-                      <a className="card-link" href={sitePath(project.href)}>
+                      <a className="card-link" href={sitePath(audienceHref(project.href, route))}>
                         Read case study →
                       </a>
                     </div>
@@ -543,7 +538,7 @@ export default function AudienceProjectGrid() {
                     <ProofBlock rows={project.proof} />
                     <p className="boundary">{project.boundary}</p>
                     {"href" in project && (
-                      <a className="card-link" href={sitePath(project.href)}>
+                      <a className="card-link" href={sitePath(audienceHref(project.href, route))}>
                         Read case study →
                       </a>
                     )}
@@ -578,7 +573,7 @@ export default function AudienceProjectGrid() {
                   <p className="boundary">{project.boundary}</p>
                 )}
                 {"href" in project && (
-                  <a className="card-link" href={sitePath(project.href)}>
+                  <a className="card-link" href={sitePath(audienceHref(project.href, route))}>
                     Read case study →
                   </a>
                 )}

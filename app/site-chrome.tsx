@@ -1,36 +1,57 @@
 "use client";
 
-import { audienceDocumentLinks, useAudienceRoute } from "./audience-route";
+import type { ReactNode } from "react";
+import {
+  audienceDocumentLinks,
+  audienceHref,
+  useAudienceRoute,
+} from "./audience-route";
 import { sitePath } from "./site-path";
+
+export function AudienceLink({
+  href,
+  className,
+  children,
+}: {
+  href: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  const route = useAudienceRoute();
+  return (
+    <a className={className} href={sitePath(audienceHref(href, route))}>
+      {children}
+    </a>
+  );
+}
 
 export function SiteHeader() {
   return (
     <header className="site-header">
-      <a className="wordmark" href={sitePath("/")}>
+      <AudienceLink className="wordmark" href="/">
         Zihao (Jason) Zhang
-      </a>
+      </AudienceLink>
       <nav aria-label="Primary">
-        <a href={sitePath("/#work")}>Work</a>
-        <a href={sitePath("/#approach")}>Approach</a>
-        <a href={sitePath("/#about")}>About</a>
-        <a href={sitePath("/#contact")}>Contact</a>
+        <AudienceLink href="/#work">Work</AudienceLink>
+        <AudienceLink href="/#approach">Approach</AudienceLink>
+        <AudienceLink href="/#about">About</AudienceLink>
+        <AudienceLink href="/#contact">Contact</AudienceLink>
       </nav>
     </header>
   );
 }
 
 export function SiteFooter() {
-  const route = useAudienceRoute();
-  const documentLink = audienceDocumentLinks[route];
+  const resumeLink = audienceDocumentLinks.industry;
+  const cvLink = audienceDocumentLinks.research;
 
   return (
     <footer className="site-footer" id="contact">
       <div className="footer-summary">
         <span>Zihao (Jason) Zhang · Research Engineer</span>
         <p>
-          Completed the M.S. program in August 2026; degree conferral pending.
-          I&apos;m looking for machine-learning and data-engineering roles, and
-          I&apos;m happy to talk about anything adjacent.
+          M.S. in Cognitive and Information Sciences, UC Merced (2026). Open to
+          PhD research positions and machine-learning roles.
         </p>
       </div>
       <nav aria-label="Contact">
@@ -50,10 +71,16 @@ export function SiteFooter() {
         </a>
         <a href="mailto:jasonzhang5@ucmerced.edu">Email</a>
         <a
-          href={sitePath(documentLink.href)}
-          download={documentLink.download}
+          href={sitePath(resumeLink.href)}
+          download={resumeLink.download}
         >
-          {documentLink.label}
+          {resumeLink.label}
+        </a>
+        <a
+          href={sitePath(cvLink.href)}
+          download={cvLink.download}
+        >
+          {cvLink.label}
         </a>
       </nav>
     </footer>

@@ -32,7 +32,7 @@ export const staticRoutes: RouteDefinition[] = [
     pathname: "/work/tonal-inference/",
     title: "Tonal Inference Modeling: Zihao (Jason) Zhang",
     description:
-      "A learned memory beat the baseline on synthetic data. Real MIDI then exposed the representation underneath.",
+      "Retaining twelve pitch classes beat single triads in every paired comparison against continuous listener ratings for Bach's BWV 805.",
     Page: TonalInferenceCaseStudy,
   },
   {

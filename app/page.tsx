@@ -26,7 +26,10 @@ export default function Home() {
           <article>
             <p className="eyebrow">Moment-to-moment</p>
             <h3>Tonal inference</h3>
-            <p>How belief about the key should evolve as music unfolds.</p>
+            <p>
+              How input representation and key profiles affect agreement with
+              continuous listener ratings.
+            </p>
           </article>
         </div>
       </section>
@@ -79,6 +82,7 @@ export default function Home() {
               <li>PyTorch and recurrent models</li>
               <li>Held-out evaluation</li>
               <li>Benchmark design</li>
+              <li>Model–listener comparison (probe-tone ratings)</li>
             </ul>
           </article>
           <article>
@@ -118,24 +122,63 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section" id="writing" aria-labelledby="writing-title">
+        <div className="section-heading">
+          <h2 id="writing-title">Writing and talks</h2>
+          <p>
+            Research manuscripts and presentations behind the modeling work.
+          </p>
+        </div>
+        <dl className="provenance writing-list">
+          <div>
+            <dt>Manuscript in preparation</dt>
+            <dd>
+              <em>
+                Connectionist Modeling of the Perception of Tonality: Input
+                Representation and Key Profile
+              </em>{" "}
+              — Jason Zhang and Ramesh Balasubramaniam.
+            </dd>
+          </div>
+          <div>
+            <dt>Poster · Oct 26, 2026</dt>
+            <dd>
+              Preliminary BWV 805 model–listener comparison presented at UC
+              Merced&apos;s CIS poster session (ratings from Toiviainen &amp;
+              Krumhansl, 2003; data provided by Petri Toiviainen).
+            </dd>
+          </div>
+          <div>
+            <dt>Course paper · May 15, 2026</dt>
+            <dd>
+              <em>
+                Emergent Tonal Inference: Bridging Triadic Models and Melodic
+                Reality
+              </em>{" "}
+              — COGS 202 paper that motivated the later recurrent and listener
+              comparisons.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
       <section className="section" id="about" aria-labelledby="about-title">
         <div className="section-heading">
           <h2 id="about-title">About</h2>
           <p>
-            I completed the M.S. program in Cognitive and Information Sciences
-            at UC Merced; degree conferral is pending. Most of my work starts
-            the same way: a model looks
-            better than the thing it replaced, and I want to know whether that
-            survives a harder test. At the Joint Genome Institute I retrained
+            I hold an M.S. in Cognitive and Information Sciences from UC Merced
+            (2026). Most of my work starts the same way: a model looks better
+            than the thing it replaced, and I want to know whether that survives
+            a harder test. At the Joint Genome Institute I retrained
             QuickBin&apos;s terminal network for PacBio data and built the
             leakage-safe evaluation around it. Contamination fell on genomes
             the training had never seen; an external benchmark then exposed a
             recovery tradeoff, which became the next round of questions. My
             music-cognition research asks how statistical structure turns into
-            expectation. The pattern repeated there: a clean synthetic win,
-            then a real corpus that sent me back to the representation
-            underneath. I would rather narrow a claim than defend one the data
-            has outgrown.
+            expectation. After a synthetic sequence win and a real-MIDI
+            representation bottleneck, I tested those models directly against
+            continuous human listener ratings. I would rather narrow a claim
+            than defend one the data has outgrown.
           </p>
         </div>
       </section>

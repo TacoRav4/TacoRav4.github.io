@@ -210,6 +210,34 @@ h3 {
   margin-top: 0;
 }
 
+.hero-route-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.hero-route-label {
+  color: var(--graphite);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hero-route-switch .route-buttons {
+  margin-bottom: 0;
+}
+
+.hero-route-switch .route-buttons button {
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+}
+
 .cta-button {
   display: inline-flex;
   align-items: center;
@@ -469,11 +497,11 @@ h3 {
 }
 
 .project-card h3 {
-  max-width: 16ch;
-  margin: 0.5rem 0 1.1rem;
-  font-size: clamp(1.8rem, 3vw, 3rem);
-  letter-spacing: -0.045em;
-  line-height: 1;
+  max-width: 22ch;
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.06;
 }
 
 .project-card p {
@@ -800,6 +828,39 @@ summary {
 
 .writing-list > div {
   grid-template-columns: 15rem 1fr;
+}
+
+.timeline-list {
+  width: 100%;
+  max-width: 58rem;
+  margin: 0;
+  border-collapse: collapse;
+  border-top: 1px solid var(--ink);
+}
+
+.timeline-list tr {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.timeline-list th {
+  padding: 0.2rem 0 0;
+  color: var(--teal);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.timeline-list td {
+  padding: 0;
+  color: var(--graphite);
+  line-height: 1.75;
 }
 
 .provenance > div {
@@ -1194,7 +1255,8 @@ summary {
     padding: 2.25rem 0 2.5rem;
   }
 
-  .provenance > div {
+  .provenance > div,
+  .timeline-list tr {
     grid-template-columns: 1fr;
     gap: 0.3rem;
   }
@@ -1321,8 +1383,8 @@ summary {
   .project-card h3,
   .project-card.wide h3 {
     margin: 0.25rem 0 0.55rem;
-    font-size: 1.7rem;
-    line-height: 1.04;
+    font-size: 1.5rem;
+    line-height: 1.08;
   }
 
   .project-card p {

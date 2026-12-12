@@ -162,6 +162,42 @@ export default function Home() {
         </dl>
       </section>
 
+      <section
+        className="section"
+        id="background"
+        aria-labelledby="background-title"
+      >
+        <div className="section-heading">
+          <h2 id="background-title">Experience and education</h2>
+          <p>Degrees and research appointments in chronological order.</p>
+        </div>
+        <table className="timeline-list">
+          <tbody>
+            <tr>
+              <th scope="row">Aug 2026</th>
+              <td>M.S. in Cognitive and Information Sciences, UC Merced</td>
+            </tr>
+            <tr>
+              <th scope="row">May–Jul 2026</th>
+              <td>
+                Affiliate Intern, Machine Learning and Metagenomics, Joint
+                Genome Institute, Lawrence Berkeley National Laboratory
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Jun 2025</th>
+              <td>
+                B.S. in Cognitive Science (Computational emphasis), UC Davis
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Jun 2024–Jun 2025</th>
+              <td>Volunteer Research Assistant, Janata Lab, UC Davis</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
       <section className="section" id="about" aria-labelledby="about-title">
         <div className="section-heading">
           <h2 id="about-title">About</h2>

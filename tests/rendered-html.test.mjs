@@ -6,6 +6,7 @@ import {
   audienceDocumentLinks,
   audienceHref,
   audienceRouteFromSearch,
+  heroHeadings,
   resolveAudienceRoute,
 } from "../app/audience-route-logic.mjs";
 
@@ -63,6 +64,15 @@ test("keeps audience routes and document links aligned", () => {
   assert.equal(resolveAudienceRoute("", "research"), "research");
   assert.equal(resolveAudienceRoute("?view=industry", "research"), "industry");
   assert.equal(resolveAudienceRoute("", "unknown"), "industry");
+  assert.equal(resolveAudienceRoute("", null), "industry");
+  assert.equal(
+    heroHeadings.industry,
+    "I build machine-learning systems and the benchmarks that decide whether they actually work.",
+  );
+  assert.equal(
+    heroHeadings.research,
+    "I build computational models of music cognition and test them against human listeners.",
+  );
   assert.equal(audienceHref("/#work", "research"), "/?view=research#work");
   assert.equal(
     audienceHref("/work/tonal-inference/", "research"),
@@ -152,7 +162,25 @@ test("prerenders the portfolio homepage without starter content", async () => {
     html,
     /Retaining all twelve pitch classes moved both architectures closer to human listeners\./,
   );
+  assert.match(
+    html,
+    new RegExp(`href="${escapedBasePath}#writing">Writing</a>`),
+  );
   assert.match(html, /Writing and talks/);
+  assert.match(html, /Experience and education/);
+  assert.match(html, /M\.S\. in Cognitive and Information Sciences, UC Merced/);
+  assert.match(
+    html,
+    /Affiliate Intern, Machine Learning and Metagenomics, Joint Genome Institute, Lawrence Berkeley National Laboratory/,
+  );
+  assert.match(
+    html,
+    /B\.S\. in Cognitive Science \(Computational emphasis\), UC Davis/,
+  );
+  assert.match(
+    html,
+    /Volunteer Research Assistant, Janata Lab, UC Davis/,
+  );
   assert.match(
     html,
     /Connectionist Modeling of the Perception of Tonality: Input Representation and Key Profile/,
@@ -487,6 +515,51 @@ test("emits static assets and route-specific metadata", async () => {
       `<link rel="stylesheet" href="${escapedBasePath}assets/.+\\.css" />`,
     ),
   );
+  assert.match(
+    homeHtml,
+    new RegExp(`<link rel="icon" href="${escapedBasePath}favicon\\.svg" type="image/svg\\+xml" />`),
+  );
+  assert.match(
+    homeHtml,
+    /<meta property="og:title" content="Zihao \(Jason\) Zhang" \/>/,
+  );
+  assert.match(
+    homeHtml,
+    /<meta property="og:description" content="Machine-learning systems and cognitive models tested against harder benchmarks and human data\." \/>/,
+  );
+  assert.match(homeHtml, /<meta property="og:type" content="website" \/>/);
+  assert.match(
+    homeHtml,
+    /<meta property="og:url" content="https:\/\/tacorav4\.github\.io\/" \/>/,
+  );
+  assert.match(
+    homeHtml,
+    /<meta property="og:image" content="https:\/\/tacorav4\.github\.io\/og-card\.png" \/>/,
+  );
+  assert.match(
+    homeHtml,
+    /<meta name="twitter:card" content="summary_large_image" \/>/,
+  );
+  assert.match(
+    tonalHtml,
+    /<meta property="og:title" content="Tonal Inference Modeling: Zihao \(Jason\) Zhang" \/>/,
+  );
+  assert.match(
+    tonalHtml,
+    /<meta property="og:description" content="Retaining twelve pitch classes beat single triads in every paired comparison against continuous listener ratings for Bach's BWV 805\." \/>/,
+  );
+  assert.match(
+    tonalHtml,
+    /<meta property="og:url" content="https:\/\/tacorav4\.github\.io\/work\/tonal-inference\/" \/>/,
+  );
+  assert.match(
+    tonalHtml,
+    /<meta property="og:image" content="https:\/\/tacorav4\.github\.io\/og-card\.png" \/>/,
+  );
+  assert.match(
+    tonalHtml,
+    /<meta name="twitter:card" content="summary_large_image" \/>/,
+  );
   assert.match(quickbinHtml, /<title>QuickBin \/ JGI Experience/);
   assert.match(tonalHtml, /<title>Tonal Inference Modeling/);
   assert.match(connectFourHtml, /<title>Connect Four Benchmark Audit/);
@@ -501,6 +574,8 @@ test("emits static assets and route-specific metadata", async () => {
   );
 
   for (const asset of [
+    "favicon.svg",
+    "og-card.png",
     "headshot.jpg",
     "astar/path-comparison.svg",
     "connect-four/final-evidence.svg",

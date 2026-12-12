@@ -5,6 +5,7 @@ import {
   audienceDocumentLinks,
   audienceHref,
   heroEyebrows,
+  heroHeadings,
   replaceAudienceRoute,
   routeCopy,
   useAudienceRoute,
@@ -377,10 +378,7 @@ export default function AudienceProjectGrid() {
       <section className="hero" aria-labelledby="page-title">
         <div className="hero-identity">
           <p className="eyebrow">{heroEyebrows[route]}</p>
-          <h1 id="page-title">
-            I build machine-learning systems and the benchmarks that decide
-            whether they actually work.
-          </h1>
+          <h1 id="page-title">{heroHeadings[route]}</h1>
           <p className="hero-bio">
             M.S. in Cognitive and Information Sciences, UC Merced (2026). My
             research asks how listeners track tonal structure as music unfolds
@@ -425,6 +423,23 @@ export default function AudienceProjectGrid() {
                 {cvLink.label}
               </a>
             </nav>
+          </div>
+          <div className="hero-route-switch" aria-labelledby="hero-route-label">
+            <span className="hero-route-label" id="hero-route-label">
+              Reading route
+            </span>
+            <div className="route-buttons">
+              {(["industry", "research"] as const).map((candidate) => (
+                <button
+                  key={candidate}
+                  type="button"
+                  aria-pressed={route === candidate}
+                  onClick={() => chooseRoute(candidate)}
+                >
+                  {candidate === "industry" ? "Industry" : "Research / PhD"}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
         <figure className="profile-figure">

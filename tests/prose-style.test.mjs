@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { heroEyebrows, routeCopy } from "../app/audience-route-logic.mjs";
+import {
+  heroEyebrows,
+  heroHeadings,
+  routeCopy,
+} from "../app/audience-route-logic.mjs";
 
 /**
  * Mechanical prose audit for the writing rule in COLLABORATION.md.
@@ -193,6 +197,8 @@ test("audience route-specific copy contains no coordinated triads", () => {
   const fields = [
     { kind: "eyebrow-industry", value: heroEyebrows.industry },
     { kind: "eyebrow-research", value: heroEyebrows.research },
+    { kind: "heading-industry", value: heroHeadings.industry },
+    { kind: "heading-research", value: heroHeadings.research },
     { kind: "route-industry-status", value: routeCopy.industry.status },
     { kind: "route-industry-goal", value: routeCopy.industry.goal },
     { kind: "route-research-status", value: routeCopy.research.status },

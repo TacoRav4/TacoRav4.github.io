@@ -18,6 +18,13 @@ export const heroEyebrows = Object.freeze({
   research: "Computational music cognition · Merced, CA",
 });
 
+export const heroHeadings = Object.freeze({
+  industry:
+    "I build machine-learning systems and the benchmarks that decide whether they actually work.",
+  research:
+    "I build computational models of music cognition and test them against human listeners.",
+});
+
 export const routeCopy = Object.freeze({
   industry: Object.freeze({
     status:

@@ -7,6 +7,7 @@ import {
   audienceHref,
   audienceRouteFromSearch,
   heroEyebrows as sharedHeroEyebrows,
+  heroHeadings as sharedHeroHeadings,
   resolveAudienceRoute,
   routeCopy as sharedRouteCopy,
 } from "./audience-route-logic.mjs";
@@ -19,6 +20,8 @@ export const audienceDocumentLinks: Record<
 > = sharedAudienceDocumentLinks;
 
 export const heroEyebrows: Record<AudienceRoute, string> = sharedHeroEyebrows;
+
+export const heroHeadings: Record<AudienceRoute, string> = sharedHeroHeadings;
 
 export const routeCopy: {
   industry: { status: string; goal: string };

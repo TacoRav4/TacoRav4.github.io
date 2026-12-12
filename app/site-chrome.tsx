@@ -33,6 +33,7 @@ export function SiteHeader() {
       </AudienceLink>
       <nav aria-label="Primary">
         <AudienceLink href="/#work">Work</AudienceLink>
+        <AudienceLink href="/#writing">Writing</AudienceLink>
         <AudienceLink href="/#approach">Approach</AudienceLink>
         <AudienceLink href="/#about">About</AudienceLink>
         <AudienceLink href="/#contact">Contact</AudienceLink>

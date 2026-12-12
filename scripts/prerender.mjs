@@ -6,6 +6,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const serverEntry = path.join(root, ".static-ssr", "entry-server.js");
 const manifestPath = path.join(dist, ".vite", "manifest.json");
+const siteOrigin = "https://tacorav4.github.io";
 
 const [{ renderPage, staticRoutes }, manifestText] = await Promise.all([
   import(pathToFileURL(serverEntry)),
@@ -25,6 +26,13 @@ const basePath =
     ? "/"
     : `/${rawBasePath.replace(/^\/+|\/+$/g, "")}/`;
 const assetUrl = (asset) => `${basePath}${asset.replace(/^\/+/, "")}`;
+const escapeAttr = (value) =>
+  String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+const ogImageUrl = `${siteOrigin}/og-card.png`;
 const fontPreloads = [
   "fonts/ibm-plex-sans/IBMPlexSans-Regular.woff2",
   "fonts/ibm-plex-sans/IBMPlexSans-SemiBold.woff2",
@@ -38,6 +46,8 @@ const fontPreloads = [
 
 for (const route of staticRoutes) {
   const rendered = renderPage(route.pathname);
+  const canonicalUrl =
+    route.pathname === "/" ? `${siteOrigin}/` : `${siteOrigin}${route.pathname}`;
   const styles = (clientEntry.css ?? [])
     .map((file) => `<link rel="stylesheet" href="${assetUrl(file)}" />`)
     .join("\n    ");
@@ -46,7 +56,14 @@ for (const route of staticRoutes) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="${rendered.description}" />
+    <meta name="description" content="${escapeAttr(rendered.description)}" />
+    <meta property="og:title" content="${escapeAttr(rendered.title)}" />
+    <meta property="og:description" content="${escapeAttr(rendered.description)}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${escapeAttr(canonicalUrl)}" />
+    <meta property="og:image" content="${escapeAttr(ogImageUrl)}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="${assetUrl("favicon.svg")}" type="image/svg+xml" />
     <title>${rendered.title}</title>
     ${fontPreloads}
     ${styles}

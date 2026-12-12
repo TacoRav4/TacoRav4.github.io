@@ -168,6 +168,8 @@ test("prerenders the portfolio homepage without starter content", async () => {
   );
   assert.match(html, /Writing and talks/);
   assert.match(html, /Experience and education/);
+  assert.match(html, /most recent first/);
+  assert.doesNotMatch(html, /in chronological order/);
   assert.match(html, /M\.S\. in Cognitive and Information Sciences, UC Merced/);
   assert.match(
     html,
@@ -536,6 +538,12 @@ test("emits static assets and route-specific metadata", async () => {
     homeHtml,
     /<meta property="og:image" content="https:\/\/tacorav4\.github\.io\/og-card\.png" \/>/,
   );
+  assert.match(homeHtml, /<meta property="og:image:width" content="1200" \/>/);
+  assert.match(homeHtml, /<meta property="og:image:height" content="630" \/>/);
+  assert.match(
+    homeHtml,
+    /<meta property="og:image:alt" content="Zihao \(Jason\) Zhang: machine-learning systems and cognitive models tested against harder benchmarks and human data\." \/>/,
+  );
   assert.match(
     homeHtml,
     /<meta name="twitter:card" content="summary_large_image" \/>/,
@@ -555,6 +563,12 @@ test("emits static assets and route-specific metadata", async () => {
   assert.match(
     tonalHtml,
     /<meta property="og:image" content="https:\/\/tacorav4\.github\.io\/og-card\.png" \/>/,
+  );
+  assert.match(tonalHtml, /<meta property="og:image:width" content="1200" \/>/);
+  assert.match(tonalHtml, /<meta property="og:image:height" content="630" \/>/);
+  assert.match(
+    tonalHtml,
+    /<meta property="og:image:alt" content="Zihao \(Jason\) Zhang: machine-learning systems and cognitive models tested against harder benchmarks and human data\." \/>/,
   );
   assert.match(
     tonalHtml,

@@ -62,6 +62,9 @@ for (const route of staticRoutes) {
     <meta property="og:type" content="website" />
     <meta property="og:url" content="${escapeAttr(canonicalUrl)}" />
     <meta property="og:image" content="${escapeAttr(ogImageUrl)}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zihao (Jason) Zhang: machine-learning systems and cognitive models tested against harder benchmarks and human data." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="${assetUrl("favicon.svg")}" type="image/svg+xml" />
     <title>${rendered.title}</title>

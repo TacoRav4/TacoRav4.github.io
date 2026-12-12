@@ -169,7 +169,7 @@ export default function Home() {
       >
         <div className="section-heading">
           <h2 id="background-title">Experience and education</h2>
-          <p>Degrees and research appointments in chronological order.</p>
+          <p>Degrees and research appointments, most recent first.</p>
         </div>
         <table className="timeline-list">
           <tbody>
